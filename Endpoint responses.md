@@ -19,8 +19,10 @@ These responses provide the core options you have when it comes to responding to
 
 | iOS | Javascript | Description |
 |---|---|---|
-| `raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)` | `raw(code, body, headers)` | Returns a HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code. |
-| `dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)` | N/A | iOS only. Calls the `handler` closure which is expected to return the response to the incoming request. <br />*Javascript does not have a dynamic response option as it's dynamic ability is handled in the YAML configuration where you define either a fixed response or a javascript function.* | 
+| `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)` | `.raw(code, body, headers)` | Returns a HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code. |
+| `.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)` | N/A | iOS only. Calls the `handler` closure which is expected to return the response to the incoming request. <br />*Javascript does not have a dynamic response option as it's dynamic ability is handled in the YAML configuration where you define either a fixed response or a javascript function.* | 
+
+Note: `HeaderDictionary` is an alias for `[String:String]`.
 
 # Convenience responses
 
@@ -28,15 +30,16 @@ Convenience responses are really just wrappers around the `raw(...)` core respon
 
 | iOS | Javascript | HTTP Status code |
 |---|---|---|
-| `created(headers: HeaderDictionary? = nil, body: Body = .empty)` | `created(body, headers)` | 201 |
-| `accepted(headers: HeaderDictionary? = nil, body: Body = .empty)` | `accepted(body, headers)` | 202 |
-| `movedPermanently(_ url: String)` | `movedPermanently(url)` | 301 |
-| `temporaryRedirect(_ url: String)` | `temporaryRedirect(url)` | 307 |
-| `permanentRedirect(_ url: String)` | `permanentRedirect(url)` | 308 |
-| `badRequest(headers: HeaderDictionary? = nil, body: Body = .empty)` | `badRequest(body, headers)` | 400 |
-| `unauthorised(headers: HeaderDictionary? = nil, body: Body = .empty)` | `unauthorised(body, headers)` | 401 |
-| `forbidden(headers: HeaderDictionary? = nil, body: Body = .empty)` | `forbidden(body, headers)` | 403 |
-| `notFound` | `notFound()` | 404 |
-| `notAcceptable` | `notAcceptable()` | 406 |
-| `tooManyRequests` | `tooManyRequests()` | 429 |
-| `internalServerError(headers: HeaderDictionary? = nil, body: Body = .empty)` | `internalServerError(body, headers)` | 500 |
+| `.created(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.created(body, headers)` | 201 |
+| `.accepted(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.accepted(body, headers)` | 202 |
+| `.movedPermanently(_ url: String)` | `.movedPermanently(url)` | 301 |
+| `.temporaryRedirect(_ url: String)` | `.temporaryRedirect(url)` | 307 |
+| `.permanentRedirect(_ url: String)` | `.permanentRedirect(url)` | 308 |
+| `.badRequest(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.badRequest(body, headers)` | 400 |
+| `.unauthorised(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.unauthorised(body, headers)` | 401 |
+| `.forbidden(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.forbidden(body, headers)` | 403 |
+| `.notFound` | `.notFound()` | 404 |
+| `.notAcceptable` | `.notAcceptable()` | 406 |
+| `.tooManyRequests` | `.tooManyRequests()` | 429 |
+| `.internalServerError(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.internalServerError(body, headers)` | 500 |
+

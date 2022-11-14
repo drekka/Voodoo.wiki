@@ -1,0 +1,1 @@
+Voodoo provides a simple templating engine which allows you to inject dynamic values into a response body before it is returned.
