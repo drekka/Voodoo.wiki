@@ -2,12 +2,13 @@
 
 Build Voodoo is quite simple. The build and all of Voodoos dependencies are handled via the [Swift Package Manager (SPM)](https://www.swift.org/package-manager/) which makes it a relatively simple process.
 
-## Requirements
+## Xcode
 
-You probably already have these but if not, in order to build Voodoo you will need a Swift development environment and the [Git version control system](https://git-scm.com). The Swift development environment comes with [Xcode](https://apps.apple.com/au/app/xcode/id497799835) for Macs and via a [variety of install methods for other platforms](https://www.swift.org/download/) on the [Swift.org](https://www.swift.org) page.
+If you are using Voodoo as a server in XCtests, just add it as a package dependency to you test targert.
 
- 
-## Checkout & build
+## Command line
+
+You probably already have them but if not, in order to build Voodoo you will need a Swift development environment and the [Git version control system](https://git-scm.com). The Swift development environment comes with [Xcode](https://apps.apple.com/au/app/xcode/id497799835) for Macs and via a [variety of install methods for other platforms](https://www.swift.org/download/) on the [Swift.org](https://www.swift.org) page.
 
 Next you will need to check out the Voodoo source from this repository:
 
