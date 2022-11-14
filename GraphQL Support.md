@@ -15,7 +15,8 @@ Firstly as GraphQL uses a single HTTP path rather than multiple like REST does, 
 <th>Match</th>
 </tr>
 <tr>
-<td rowspan="6"><pre>
+<td rowspan="6">
+```
 query empireHeros {
   hero(episode: EMPIRE) {
     name
@@ -26,7 +27,8 @@ query jediHeros {
     name
   }
 }
-</pre></td>
+```
+</td>
 <td><pre>.operations("starTrekHero")</pre></td>
 <td>No</td>
 </tr>
