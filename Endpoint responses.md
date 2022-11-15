@@ -1,15 +1,34 @@
 To define an endpoint's response for a matched incoming request you have a variety of options.
 
-In an XCTest these can be accessed through the `HTTPResponse` enum like this:
+# XCTest
+
+In an XCTest a response is part of an [HTTP](HTTP-Endpoints) or [GraphQL](GraphQL-Endpoints) endpoint as defined by the `HTTPResponse` enum.
 
 ```swift
-return .ok()
+Endpoint(.GET, "/config", response: .json(["featureFlag": true]))
 ```
+
+# YAML
+
+In a YAML file the response is defined like this:
+
+```yaml
+http:
+  api: get /app/config
+response:
+  status: 200
+  body:
+    type: json
+    data:
+      featureFlag: true
+```
+
+# Javascript
 
 In Javascript, the same is done through the  `Response` object like this:
 
 ```javascript
-return Response.ok(); 
+return Response.json({featureFlag: true}); 
 ```
 
 # Core responses

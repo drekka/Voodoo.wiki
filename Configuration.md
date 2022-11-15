@@ -1,4 +1,4 @@
-Voodoo has variety of configuration options. Some specific to the server and some related to endpoints. For the command line it's done through arguments to `magic`.
+Voodoo has variety of configuration options. Some specific to the server and some related to endpoints. 
 
 # XCTest configuration
 
@@ -16,6 +16,46 @@ public init(portRange: ClosedRange<Int> = 8080 ... 8090,
                 @EndpointBuilder endpoints: () -> [Endpoint] = { [] }) throws {
     // ..
 }
+```
+
+# magic configuration
+
+For the command line configuration is done through arguments to `magic` and through YAML files. The arguments to `magic` look like this:
+
+```bash
+$ .build/release/magic run --help
+
+OVERVIEW: Configures and starts the server
+
+This scans the port range (Default: 8080-8090) for the first free port. It then starts the server on that port. This allows for
+parallel testing. The port range change be changed using the --port-range argument.
+
+USAGE: magic run [--verbose] [--hummingbird-verbose] [--use-any-addr] [--port-range <port-range>] [--template-dir <template-dir>] --config <config> [--file-dir <file-dir> ...]
+
+OPTIONS:
+  --verbose
+  --hummingbird-verbose   Activates trace mode in the Hummingbird server for tracking errors.
+  --use-any-addr          By default the server uses 127.0.0.1 as it's IP address. However that will not work in containers suck
+                          as Docker where 0.0.0.0 is need. Enabling this flag sets the server's IP to the any address (0.0.0.0).
+                          However be aware that this may cause firewalls and other security software to flag the server.
+  -p, --port-range <port-range>
+                          The port range to start the server on. Must be either a single port or a valid range written as
+                          "xxxx-yyyy" where xxxx is the lower bound of the range and yyyy is upper.
+  -t, --template-dir <template-dir>
+                          A directory path where response template files can be found. Templates are used to generate response
+                          bodies. They can contain mustache template keys to insert data from the server. Reference here:
+                          https://hummingbird-project.github.io/hummingbird/current/hummingbird-mustache/mustache-syntax.html
+  -c, --config <config>   either a directory path containing YAML files or a reference to a particular file. If a directory is
+                          referenced then all YAML files in the directory will be loaded. If a specific file is referenced then
+                          the end points in that file and any files it references will be loaded. See the readme doco for
+                          details on all the options that are available.
+  -f, --file-dir <file-dir>
+                          A directory path where non-template files are sourced from. Mostly locations of image files and other
+                          static web like resources. If the server receives a request and does not have an end point configured
+                          for it then it scans this directory to see if the request path maps to a stored file.
+  --version               Show the version.
+  -h, --help              Show help information.
+
 ```
 
 # Configuration options
