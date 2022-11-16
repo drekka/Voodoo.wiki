@@ -1,33 +1,77 @@
-Each YAML configuration file can contain either a single endpoint, or a list of endpoints. 
+Each YAML configuration file can contain either a single endpoint, or a list of endpoints. Each endpoint is composed of two parts. The **selector** and the **response**:
 
-## Endpoint definitions
+```yaml
+<selector>
+<response>
+```
 
-An endpoint definition can take one of 4 possible forms.
+The selector defines how this endpoint is matched to an incoming request. The response is how to respond to that request.
 
-### Simple
+Voodoo currently supports two types of selectors. Selectors that identify HTTP RESTful requests, and selectors that identify GraphQL requests.
+
+# HTTP selectors
+
+HTTP RESTful selectors match on two key aspects of an incoming request. The HTTP method and the URL path. They are defined by the use of a top level `http` key with a nested `api` key that defines the HTTP method and path to match on.
 
 ```yaml
 http:
   api: <method> <path>
-response: <response>
 ```
 
-The `signature` tells Voodoo how to match incoming requests. `response` tells it how to respond and provides the HTTP status, optional headers, and body. For example
-  
+# GraphQL selectors
+
+GraphQL selectors don't need a path key because all GraphQL request are sent to the same path. So GraphQL requests are identified by the top level `graphQL` key and the nested `method` key. As GraphQL only accepts requests using the `GET` or `POST` methods, those the only values that can be specified for `method`. 
+
+After the `method` key, the next part of the selector is either a `operations` or `query` key. `operations` for matching based on one or more operation names in the incoming query, and `query` if you want to match based on the query itself.
+
+**Single operation**
+
 ```yaml
-http: 
-  api: get /config
-response:
-status: 200
-headers: { config-version: 1.0 }
-body:
-  type: json
-  data: {
-    some-flag: true
-  }
-``` 
-  
-### Inline javascript
+graphQL:
+  method: <get or post>
+  operations: <operation>
+```
+
+**Multiple operations**
+```yaml
+graphQL:
+  method: <get or post>
+  operations: 
+    - <operation-name>
+    - <operation-name>
+    - ...
+```
+
+**Query**
+```yaml
+graphQL:
+  method: <get or post>
+  query: <GraphQL-query> 
+```
+
+`query` matches are the most complicated. Basically you specify a GraphQL which is matched against the incoming query and if it is a subset of it in terms of operations, fields and variables then it is considered a match. 
+
+# Responses
+
+An endpoint response can take one of 4 possible forms.
+
+## Simple
+
+A simple response is where the top level `response` key with a nested `status` key containing the HTTP status code to return. Depending on that, other keys such as `headers` and `body` may also be present to further define the response to return.
+
+```yaml
+response: <response>
+  status: <http-status-code>
+  <other-keys>
+```
+
+Depending on the HTTP status code there may be other keys you can add to further define the response. For example, what type of body and headers to return.
+
+*For details, see [Endpoint responses](Endpoint-responses).*
+
+## Inline dynamic javascript
+
+This form of a dynamic endpoint has the javascript function in the YAML endpoint definition like this:
 
 ```yaml
 http: 
@@ -38,32 +82,11 @@ javascript: |
   }
 ```
   
-This is the simplest form of a YAML configured dynamic response. For example
+It's the simplest form of a YAML based dynamic response. and for details of building a dynamic response, *see [Dynamic endpoints](Dynamic-endpoints).*
 
-```yaml  
-http:
-  api: get /config
-javascript: |
-  function response(request, cache) {
-      if request.headers.app-version == 1.0 {
-          return Response.ok(
-              Body.json({
-                  some-flag: true  
-              }),
-              { config-version: 1.0 }
-          );
-      } else {
-          return Response.ok(
-              Body.json({
-                  some-flag: false  
-              }),
-              { config-version: 1.1 }
-          );
-      }
-  }
-```
+## File based dynamic javascript
 
-### Javascript file reference
+This form of dynamic response only varies in that instead of having the javascript function in the YAML endpoint, it's stored in an external javascript file referenced by the endpoint like this:
   
 ```yaml
 http:
@@ -71,24 +94,22 @@ http:
 javascriptFile: <js-file-name>
 ```
  
-Also defining a dynamic response endpoint, this form references an external javascript file instead of have the code inline. This is convenient when you have a number of endpoints listed in the YAML file, or you want to store the javascript in a file with a `js` extension so it can be easy edited.  
-
-```yaml
-http:
-  api: get /config
-javascriptFile: get-config.js
-```
+This is convenient when you have a number of endpoints listed in the YAML file, or you want to store the javascript in a file with a `js` extension so it can be easy edited.  
   
-## YAML file reference
+# YAML file references
+
+As well as endpoints you can also make references to other YAML files. When Voodoo is loading a YAML config file, if it comes across a single string instead of a HTTP or GraphQL endpoint, it checks to see if that string is actually a path to another YAML file. If so, it then reads that file. 
 
 ```yaml
 <reference-to-another-YAML-file>
 ```
 
-Instead of a data structure with a `signature` value defining the endpoint, this references another YAML file, effectively including it. This is most useful for situations where you want to define endpoints and then include them in other configurations which define various scenarios you want to load.
+For example:
 
 ```yaml
 - login.yml
 - accounts.yml
 - accounts/customer-accounts.yml
 ```
+
+This allows you to "compose" your endpoints using a mix of endpoint definitions and YAML file references which allow you to effectively re-use endpoints in multiple files. 

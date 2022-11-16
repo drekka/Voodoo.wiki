@@ -1,4 +1,4 @@
-## XCTest suite class:
+# XCTest suite class:
 
 Cut-n-paste this to a swift file in you UI tests. It provides the core setup needed to run Voodoo in a XCTest UI test suite.
 
@@ -24,7 +24,7 @@ open class UITestCase: XCTestCase {
         ]
     }
 
-    // Overridden tear down that ensures the server is unloaded.
+    // Overridden tear down that ensures the server is unloaded to free the allocated port.
     override open func tearDown() {
         server = nil
         super.tearDown()
@@ -51,7 +51,7 @@ open class UITestCase: XCTestCase {
 }
 ```
 
-## XCTest simple tests with shared server
+# Shared server setup
 
 This example launches the server from the setup which means the same setup is used by all the tests.
 
@@ -79,7 +79,7 @@ class SimpleUITests: UITestCase {
 }
 ```
 
-## XCTest individual test setup
+## Individual test setup
 
 This example allows each test to configure it's own setup before launching. This is most useful when doing things like testing feature flags which may vary from test to test in the same suite.
 
@@ -94,6 +94,7 @@ class IndividualUITests: UITestCase {
         try launchServer {
             Endpoint(.GET, "/config", response: .ok(body: .json(["configVersion": 1.0])))
         }
+        
         launchApp(additionalLaunchArguments: ["-someFeatureFlag", "YES"])
 
         let configText = app.staticTexts["config-message"].firstMatch

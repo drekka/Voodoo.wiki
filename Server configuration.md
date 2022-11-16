@@ -1,4 +1,9 @@
-Voodoo has variety of configuration options. Some specific to the server and some related to endpoints. 
+Voodoo has variety of configuration options. Some specific to the server and some related to endpoints.
+
+Also see:
+
+* [Xcode configuration guide](Xcode-configuration-guide)
+* [YAML configuration guide](YAML-configuration-guide)
 
 # XCTest configuration
 
