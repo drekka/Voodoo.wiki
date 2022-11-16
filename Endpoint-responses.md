@@ -33,17 +33,19 @@ return Response.json({featureFlag: true});
 
 # Core responses
 
+<details>
+<summary>##Raw</summary>
+
 A HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code.
 
-<details>
-<summary>iOS</summary>
+**iOS**
 
 > `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)`
-</details>
 
-##### YAML
+**YAML**
 
 In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
+
 > ```
 > response:
 >   status: <status-code>
@@ -53,8 +55,12 @@ In YAML a raw response is returned for any status code not recognised as being o
 >     ...
 > ```
 
-##### Javascript
+**Javascript**
+
 > `.raw(code, body, headers)`
+
+</details>
+
 
 | iOS | YAML | Javascript | Description |
 |---|---|---|---|
