@@ -33,15 +33,13 @@ return Response.json({featureFlag: true});
 
 # Core responses
 
-These responses provide the core options you have when it comes to responding to a request.
-#### Raw L3
-
-#### Raw L4
-
 A HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code.
 
-##### iOS
+<details>
+<summary>iOS</summary>
+
 > `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)`
+</details>
 
 ##### YAML
 
