@@ -1,35 +1,32 @@
-To define an endpoint's response for a matched incoming request you have a variety of options depending on whether y
+To define an endpoint's response for a matched incoming request you have a number of pre-built options loosely defined as two groups. There are two core options for generating a response, then there are a variety of convenience responses built on top of them.
 
 # Core responses
-
-There are two core responses.
 
 <details>
 <summary><h2>Raw</h2></summary>
 
-Generates HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which merely wraps it with a fixed status code.
+This is the base in which all the other responses are built. It generates HTTP response with the supplied status code, headers and body. The convenience responses merely wrap this passing a fixed status code.
 
 **Swift**
 
 > ```swift
-> .raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
+> HTTPResponse.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
 > ```
 > 
 > Note: `HeaderDictionary` is an alias for `[String:String]`, `Body` refers to [the response body](Endpoint-response-bodies).
 
-
 **YAML**
 
-> In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
-> 
 > ```yaml
 > response:
 >   status: <status-code>
 >   headers: ~
 >   body:
 >     type: <body-type>
->     ...
+>     # More values depending on the type.
 > ```
+> 
+> `headers` and `body` are optional.
 
 **Javascript**
 
@@ -44,20 +41,21 @@ Generates HTTP response with the supplied status code, headers and body. This is
 
 **Swift**
 
-Calls a `handler` closure which is expected to return the response to the incoming request.
-
-```swift
-.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
-```
+> Dynamic responses in Swift are defined using a `handler` closure which is expected to return the actual response to the incoming request.
+> 
+> ```swift
+> HTTPResponse.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
+> ```
 
 **YAML**
 
+To define a dynamic response in YAML
 ```yaml
 ```
 
 **Javascript**
 
-Javascript provides dynamic responses in YAML. The signature of the javascript function looks like this:
+Javascript provides dynamic responses in a YAML config. The signature of the javascript function looks like this:
 
 ```javascript
 function response(request, cache) {
