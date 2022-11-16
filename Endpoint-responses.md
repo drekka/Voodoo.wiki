@@ -6,7 +6,7 @@ There are two core responses.
 
 <details>
 <summary>
-##Raw
+<h2>Raw</h2>
 </summary>
 
 Generates HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which merely wraps it with a fixed status code.
