@@ -49,7 +49,7 @@ Convenience responses are really just wrappers around the `raw(...)` core respon
 
 | iOS | Javascript | HTTP Status code |
 |---|---|---|
-| `.created(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.created(body, headers)` | 201 |
+| 201 | `.created(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.created(body, headers)` | 201 |
 | `.accepted(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.accepted(body, headers)` | 202 |
 | `.movedPermanently(_ url: String)` | `.movedPermanently(url)` | 301 |
 | `.temporaryRedirect(_ url: String)` | `.temporaryRedirect(url)` | 307 |
