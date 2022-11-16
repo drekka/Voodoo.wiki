@@ -1,63 +1,40 @@
 To define an endpoint's response for a matched incoming request you have a variety of options.
 
-# XCTest
-
-In an XCTest a response is part of an [HTTP](HTTP-Endpoints) or [GraphQL](GraphQL-Endpoints) endpoint as defined by the `HTTPResponse` enum.
-
-```swift
-Endpoint(.GET, "/config", response: .json(["featureFlag": true]))
-```
-
-# YAML
-
-In a YAML file the response is defined like this:
-
-```yaml
-http:
-  api: get /app/config
-response:
-  status: 200
-  body:
-    type: json
-    data:
-      featureFlag: true
-```
-
-# Javascript
-
-In Javascript, the same is done through the  `Response` object like this:
-
-```javascript
-return Response.json({featureFlag: true}); 
-```
-
 # Core responses
 
-<details>
-<summary>##Raw</summary>
+There are two core responses.
 
-A HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code.
+<details>
+<summary>
+##Raw
+</summary>
+
+Generates HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which merely wraps it with a fixed status code.
 
 **iOS**
 
-> `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)`
+```swift
+.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
+```
 
 **YAML**
 
 In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
 
-> ```
-> response:
->   status: <status-code>
->   headers: ~
->   body:
->     type: <body-type>
->     ...
-> ```
+```yaml
+response:
+  status: <status-code>
+  headers: ~
+  body:
+    type: <body-type>
+    ...
+```
 
 **Javascript**
 
-> `.raw(code, body, headers)`
+```javascript
+.raw(code, body, headers)
+```
 
 </details>
 
