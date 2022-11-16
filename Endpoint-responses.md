@@ -34,23 +34,29 @@ return Response.json({featureFlag: true});
 # Core responses
 
 These responses provide the core options you have when it comes to responding to a request.
+#### Raw L3
 
-<div style="overflow-x:scroll;">
-<table style="width:200%;">
-<tr>
-<th>iOS</th>
-<th>YAML</th>
-<th>Javascript</th>
-<th>Description</th>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</table>
-</div>
+#### Raw L4
+
+A HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code.
+
+##### iOS
+> `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)`
+
+##### YAML
+
+In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
+> ```
+> response:
+>   status: <status-code>
+>   headers: ~
+>   body:
+>     type: <body-type>
+>     ...
+> ```
+
+##### Javascript
+> `.raw(code, body, headers)`
 
 | iOS | YAML | Javascript | Description |
 |---|---|---|---|
