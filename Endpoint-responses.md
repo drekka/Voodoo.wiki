@@ -1,4 +1,4 @@
-To define an endpoint's response for a matched incoming request you have a variety of options.
+To define an endpoint's response for a matched incoming request you have a variety of options depending on whether y
 
 # Core responses
 
@@ -11,31 +11,31 @@ Generates HTTP response with the supplied status code, headers and body. This is
 
 **Swift**
 
-```swift
-.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
-```
-
-Note: `HeaderDictionary` is an alias for `[String:String]`, `Body` refers to [the response body](Endpoint-response-bodies).
+> ```swift
+> .raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+> 
+> Note: `HeaderDictionary` is an alias for `[String:String]`, `Body` refers to [the response body](Endpoint-response-bodies).
 
 
 **YAML**
 
-In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
-
-```yaml
-response:
-  status: <status-code>
-  headers: ~
-  body:
-    type: <body-type>
-    ...
-```
+> In YAML a raw response is returned for any status code not recognised as being one of the convenience responses below.
+> 
+> ```yaml
+> response:
+>   status: <status-code>
+>   headers: ~
+>   body:
+>     type: <body-type>
+>     ...
+> ```
 
 **Javascript**
 
-```javascript
-.raw(code, body, headers)
-```
+> ```javascript
+> return Response.raw(code, body, headers)
+> ```
 
 </details>
 
