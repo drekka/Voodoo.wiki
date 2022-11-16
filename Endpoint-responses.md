@@ -1,19 +1,19 @@
-To define an endpoint's response for a matched incoming request you have a number of pre-built options loosely defined as two groups. There are two core options for generating a response, then there are a variety of convenience responses built on top of them.
+Once you have matched an incoming request, you need to define an endpoint's response to that request. There are a variety of responses you can make. Two core types of responses, then a variety of convenience responses built on top of them.
 
 # Core responses
 
 <details>
 <summary><h2>Raw</h2></summary>
 
-This is the base in which all the other responses are built. It generates HTTP response with the supplied status code, headers and body. The convenience responses merely wrap this passing a fixed status code.
+A "raw" response is where you can specify all the aspects of a response. The HTTP status, headers to be returned, whether there is a body and the data for it. All of the convenience responses are really just pre-defined wrappers around a raw response, supplying it with a pre-defined status code and data.
 
-**Swift**
+**XCTest**
 
 > ```swift
 > HTTPResponse.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
 > ```
 > 
-> Note: `HeaderDictionary` is an alias for `[String:String]`, `Body` refers to [the response body](Endpoint-response-bodies).
+> Note: `HeaderDictionary` is an alias for `[String:String]` and `Body` is [the response body enum](Endpoint-response-bodies).
 
 **YAML**
 
