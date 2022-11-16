@@ -35,6 +35,22 @@ return Response.json({featureFlag: true});
 
 These responses provide the core options you have when it comes to responding to a request.
 
+<div style="overflow-x:scroll;">
+<table style="width:200%;">
+<tr>
+<th>iOS</th>
+<th>YAML</th>
+<th>Javascript</th>
+<th>Description</th>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div>
 
 | iOS | YAML | Javascript | Description |
 |---|---|---|---|
