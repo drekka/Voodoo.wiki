@@ -5,13 +5,11 @@ To define an endpoint's response for a matched incoming request you have a varie
 There are two core responses.
 
 <details>
-<summary>
-<h2>Raw</h2>
-</summary>
+<summary><h1>Raw</h1></summary>
 
 Generates HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which merely wraps it with a fixed status code.
 
-**iOS**
+**Swift**
 
 ```swift
 .raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
@@ -38,11 +36,35 @@ response:
 
 </details>
 
+<details>
+<summary><h1>Dynamic</h1></summary>
+
+**Swift**
+
+Calls a `handler` closure which is expected to return the response to the incoming request.
+
+```swift
+.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
+```
+
+**YAML**
+
+```yaml
+```
+
+**Javascript**
+
+```javascript
+```
+
+
+  <br />** | 
+
+</details>
 
 | iOS | YAML | Javascript | Description |
 |---|---|---|---|
 | `.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)` | `.raw(code, body, headers)` | Returns a HTTP response with the supplied status code, headers and body. This is the base for most of the convenience responses which hard code the status code. |
-| `.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)` | N/A | iOS only. Calls the `handler` closure which is expected to return the response to the incoming request. <br />*Javascript does not have a dynamic response option as it's dynamic ability is handled in the YAML configuration where you define either a fixed response or a javascript function.* | 
 
 Note: `HeaderDictionary` is an alias for `[String:String]`, `Body` refers to [the response body](Endpoint-response-bodies).
 
