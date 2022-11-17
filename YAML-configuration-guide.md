@@ -29,8 +29,12 @@ And assuming `scenarioCheckoutFailure.yml` is
 - sad/checkoutFailure.yml 
 ```
 
-We can create a whole bunch of test configurations
+We can create a series of tests
  
 | `magic` start | test |
 |---|---|
 | `magic -c files/happy` | The happy path tests where finding books, adding them to a cart and checking out works. |
+| `magic -c files/scenarioCheckoutFailure.yml` | Failure test where everything works until checkout. |
+| `magic -c files/sad/configOutOfDate.yml` | Failure test where the config fails to load. |
+
+
