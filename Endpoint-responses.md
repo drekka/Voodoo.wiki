@@ -78,32 +78,7 @@ A "raw" response is a fixed response where you specify all the values that can b
 <details>
 <summary><h2>Dynamic</h2></summary>
 
-**Swift**
-
-> Dynamic responses in Swift are defined using a `handler` closure which is expected to return the actual response to the incoming request.
-> 
-> ```swift
-> HTTPResponse.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
-> ```
-
-**YAML**
-
-To define a dynamic response in YAML
-```yaml
-```
-
-**Javascript**
-
-Javascript provides dynamic responses in a YAML config. The signature of the javascript function looks like this:
-
-```javascript
-function response(request, cache) {
-   return Response./* response-type */()
-}
-``` 
-
-
-  <br />** | 
+[Dynamic responses](Dynamic-responses) allows an endpoint to dynamically decide on a response by executing a Swift closure or javascript function. _See [Dynamic responses](Dynamic-responses) for further details._
 
 </details>
 
