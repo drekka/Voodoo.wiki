@@ -13,7 +13,7 @@ HTTPResponse.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
 For example:
 
 ```swift
-Endpoint(.GET, "/config/:version", .dynamic { request, cache in
+HTTPEndpoint(.GET, "/config/:version", .dynamic { request, cache in
     request.pathParameters.version == 1.0 ? .ok() : .badRequest
 }) 
 ```
