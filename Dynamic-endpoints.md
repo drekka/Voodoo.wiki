@@ -4,7 +4,13 @@ Essentially a dynamic endpoint is where a function or closure is defined as the 
 
 # XCTest
 
-In a Swift XCTest setup dynamic endpoints are handled by closures. For example:
+In a Swift XCTest setup dynamic endpoints are handled by closures whose signature is
+
+```swift
+HTTPResponse.dynamic(_ handler: (HTTPRequest, Cache) async -> HTTPResponse)
+```
+
+For example:
 
 ```swift
 Endpoint(.GET, "/config/:version", .dynamic { request, cache in
