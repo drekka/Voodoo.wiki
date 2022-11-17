@@ -84,20 +84,332 @@ A "raw" response is a fixed response where you specify all the values that can b
 
 # Convenience responses
 
-Convenience responses are really just wrappers around the `raw(...)` core response with a predefined HTTP Status code.
+See the [Raw](#raw) response for more details and examples.
 
-| iOS | Javascript | HTTP Status code |
-|---|---|---|
-| 201 | `.created(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.created(body, headers)` | 201 |
-| `.accepted(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.accepted(body, headers)` | 202 |
-| `.movedPermanently(_ url: String)` | `.movedPermanently(url)` | 301 |
-| `.temporaryRedirect(_ url: String)` | `.temporaryRedirect(url)` | 307 |
-| `.permanentRedirect(_ url: String)` | `.permanentRedirect(url)` | 308 |
-| `.badRequest(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.badRequest(body, headers)` | 400 |
-| `.unauthorised(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.unauthorised(body, headers)` | 401 |
-| `.forbidden(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.forbidden(body, headers)` | 403 |
-| `.notFound` | `.notFound()` | 404 |
-| `.notAcceptable` | `.notAcceptable()` | 406 |
-| `.tooManyRequests` | `.tooManyRequests()` | 429 |
-| `.internalServerError(headers: HeaderDictionary? = nil, body: Body = .empty)` | `.internalServerError(body, headers)` | 500 |
+<details>
+<summary><h2>200 - ok</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.ok(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 200
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.ok(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>201 - created</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.created(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 201
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.created(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>202 - accepted</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.accepted(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 202
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.accepted(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>301 - Moved permanently</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.movedPermanently(_ url: String)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 301
+>   url: <new-url>
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.movedPermanently(url)
+> ```
+
+</details>
+
+<details>
+<summary><h2>307 - Temporary redirect</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.temporaryRedirect(_ url: String)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 307
+>   url: <new-url>
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.temporaryRedirect(url)
+> ```
+
+</details>
+
+<details>
+<summary><h2>308 - Permanent redirect</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.permanentRedirect(_ url: String)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 308
+>   url: <new-url>
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.permanentRedirect(url)
+> ```
+ 
+</details>
+
+<details>
+<summary><h2>400 - Bad request</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.badRequest(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 400
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.badRequest(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>401 - Unauthorized</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.unauthorized(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 401
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.unauthorized(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>403 - Forbidden</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.forbidden(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 403
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.forbidden(body, headers)
+> ```
+
+</details>
+
+<details>
+<summary><h2>404 - Not found</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.notFound()
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 404
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.notFound()
+> ```
+
+</details>
+
+<details>
+<summary><h2>406 - Not acceptable</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.notAcceptable()
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 406
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.notAcceptable()
+> ```
+
+</details>
+
+<details>
+<summary><h2>429 - Too many requests</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.tooManyRequests()
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 429
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.tooManyRequests()
+> ```
+
+</details>
+
+<details>
+<summary><h2>500 - Internal server error</h2></summary>
+
+**XCTest & Swift**
+
+> ```swift
+> HTTPResponse.internalServerError(headers: HeaderDictionary? = nil, body: Body = .empty)
+> ```
+
+**YAML**
+
+> ```yaml
+> response:
+>   status: 500
+>   headers: ~
+>   body: ~
+> ```
+
+**Javascript**
+
+> ```javascript
+> Response.internalServerError(body, headers)
+> ```
 
