@@ -20,7 +20,17 @@ Endpoint(.GET, "/config/:version", .dynamic { request, cache in
 
 # YAML
 
-In a YAML config dynamic endpoints are handled by a javascript function. This function can be 'in-line' in the YAML or stored in a seperate file. Either way it must be called `response(...)` and take two arguments. A `request` and a `cache`. For example:
+In a YAML config dynamic endpoints are handled by a javascript function. This function can be 'in-line' in the YAML or stored in a seperate file. 
+
+Either way the function must called `response(...)` and look like this:
+
+```javascript
+function response(Request, cache) {
+    // return the response
+}
+```
+
+And take two arguments. A `request` and a `cache`. For example:
 
 ```javascript
 function response(request, cache) {
@@ -28,7 +38,7 @@ function response(request, cache) {
 }
 ```
 
-Here is an example of this function 'in-line':
+Done 'in-line':
 
 ```yaml
 http:
@@ -39,17 +49,7 @@ http:
     }
 ```
 
-And assuming the function is stored in a file:
-
-*GetConfig.js*
-
-```javascript
-function response(request, cache) {
-    return request.pathParameters.version == 1.0 ? Response.ok() : Response.badRequest();
-}
-```
-
-The YAML would then be:
+And if we had the function stored in the file `GetConfig.js`:
 
 ```yaml
 http:
