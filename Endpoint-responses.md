@@ -7,7 +7,7 @@ Once you have matched an incoming request, you need to define an endpoint's resp
 
 A "raw" response is a fixed response where you specify all the values that can be returned. HTTP status, headers, whether there is a body and the data for it. The convenience responses are built on top of the raw response, passed pre-defined status codes and data.
 
-**XCTest**
+**XCTest & Swift**
 
 > Signature
 > ```swift
@@ -30,6 +30,8 @@ A "raw" response is a fixed response where you specify all the values that can b
 
 **YAML**
 
+> Signature
+>
 > ```yaml
 > response:
 >   status: <status-code>
@@ -39,7 +41,30 @@ A "raw" response is a fixed response where you specify all the values that can b
 >     # More values depending on the type.
 > ```
 > 
-> `headers` and `body` are optional.
+> Where `headers` and `body` are optional.
+> 
+> Examples
+>
+> ```yaml
+> - http:
+>     api: get /path
+>   response:
+>     status: 200
+> - http:
+>     api: get /path
+>   response:
+>     status: 404
+>     headers:
+>       error: Unable to find resource
+> - http:
+>     api: get /path
+>   response:
+>     status: 200
+>     body:
+>       type: json
+>       data:
+>         featureFlag: true
+> ```
 
 **Javascript**
 
