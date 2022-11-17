@@ -1,19 +1,32 @@
-Once you have matched an incoming request, you need to define an endpoint's response to that request. There are a variety of responses you can make. Two core types of responses, then a variety of convenience responses built on top of them.
+Once you have matched an incoming request, you need to define an endpoint's response to that request. There are a variety of responses you can make. Two core responses, then a variety of convenience responses built on top of them.
 
 # Core responses
 
 <details>
 <summary><h2>Raw</h2></summary>
 
-A "raw" response is where you can specify all the aspects of a response. The HTTP status, headers to be returned, whether there is a body and the data for it. All of the convenience responses are really just pre-defined wrappers around a raw response, supplying it with a pre-defined status code and data.
+A "raw" response is a fixed response where you specify all the values that can be returned. HTTP status, headers, whether there is a body and the data for it. The convenience responses are built on top of the raw response, passed pre-defined status codes and data.
 
 **XCTest**
 
+> Signature
 > ```swift
 > HTTPResponse.raw(_: HTTPResponseStatus, headers: HeaderDictionary? = nil, body: Body = .empty)
 > ```
+> Where `HeaderDictionary` is an alias for `[String:String]`, and `Body` is [the response body enum](Endpoint-response-bodies).
 > 
-> Note: `HeaderDictionary` is an alias for `[String:String]` and `Body` is [the response body enum](Endpoint-response-bodies).
+> Examples
+> 
+> ```swift
+> Endpoint(.GET, "/path", .raw(.ok))
+> Endpoint(.GET, "/path", .raw(.badRequest, headers: ["Error": "missing data"]))
+> Endpoint(.GET, "/path", .raw(.ok, headers: ["Error": "missing data"]))
+> Endpoint(.GET, "/path", .raw(.ok, body: .json(["featureFlag": true]))
+> Endpoint(.GET, "/path", .dynamic { _,_ in 
+>    .raw(.ok, body: .json(["featureFlag": true]))
+> })
+> ```
+
 
 **YAML**
 
