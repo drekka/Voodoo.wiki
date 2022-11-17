@@ -18,11 +18,11 @@ A "raw" response is a fixed response where you specify all the values that can b
 > Examples
 > 
 > ```swift
-> Endpoint(.GET, "/path", .raw(.ok))
-> Endpoint(.GET, "/path", .raw(.badRequest, headers: ["Error": "missing data"]))
-> Endpoint(.GET, "/path", .raw(.ok, headers: ["Error": "missing data"]))
-> Endpoint(.GET, "/path", .raw(.ok, body: .json(["featureFlag": true]))
-> Endpoint(.GET, "/path", .dynamic { _,_ in 
+> HTTPEndpoint(.GET, "/path", .raw(.ok))
+> HTTPEndpoint(.GET, "/path", .raw(.badRequest, headers: ["Error": "missing data"]))
+> HTTPEndpoint(.GET, "/path", .raw(.ok, headers: ["Error": "missing data"]))
+> GraphQLEndpoint(.GET, .operations("getConfig"), .raw(.ok, body: .json(["featureFlag": true]))
+> HTTPEndpoint(.GET, "/path", .dynamic { _,_ in 
 >    .raw(.ok, body: .json(["featureFlag": true]))
 > })
 > ```
@@ -56,8 +56,9 @@ A "raw" response is a fixed response where you specify all the values that can b
 >     status: 404
 >     headers:
 >       error: Unable to find resource
-> - http:
->     api: get /path
+> - graphQL:
+>     method: get
+>     operations: getConfig
 >   response:
 >     status: 200
 >     body:
