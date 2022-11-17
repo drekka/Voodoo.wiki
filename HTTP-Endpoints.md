@@ -2,7 +2,7 @@ To response to RESTful API requests Voodoo needs to be configured with *HTTP End
 
 * The HTTP method of the incoming request. ie. `GET`, `POST`, etc.
 * The path of the incoming request. ie. `/login`, `/accounts/list`, etc.  
-* And finally a response to return which specifies the HTTP status code, body, etc.
+* And finally a [response to return](Endpoint-responses) which specifies the HTTP status code, body, etc.
 
 A simple example might look like this in an XCTest:
 
