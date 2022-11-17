@@ -78,7 +78,7 @@ A "raw" response is a fixed response where you specify all the values that can b
 <details>
 <summary><h2>Dynamic</h2></summary>
 
-[Dynamic responses](Dynamic-responses) allows an endpoint to dynamically decide on a response by executing a Swift closure or javascript function. _See [Dynamic responses](Dynamic-responses) for further details._
+[Dynamic responses](Dynamic-endpoints) allows an endpoint to dynamically decide on a response by executing a Swift closure or javascript function. _See [Dynamic endpoints](Dynamic-endpoints) for further details on setting these up._
 
 </details>
 
