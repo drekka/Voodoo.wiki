@@ -18,8 +18,7 @@ http:
   response:
     status: 200
     body:
-      type: json
-      data:
+      json:
         featureFlag: true      
 ```
 

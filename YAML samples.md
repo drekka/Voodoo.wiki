@@ -6,10 +6,8 @@ http:
 response:
   status: 200
   body:
-    type: json
-    data: {
+    json:
       version: 1.0
-    }
 ```
 
 ## YAML endpoint file with various inclusions
@@ -23,7 +21,6 @@ This file contains a number of responses and inclusions. It's a good example of 
     status: 201
     headers: ~
     body:
-      type: text
       text: Hello world!
       templateData: ~
 

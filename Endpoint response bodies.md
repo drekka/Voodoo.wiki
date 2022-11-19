@@ -33,8 +33,6 @@ Generates an empty zero length body in the response.
 > ```yaml
 > response:
 >   status: 200
->   body:
->     type: empty
 > ```
 
 **Javascript**
@@ -69,8 +67,7 @@ Searches the server's [mustache template directory](Configuration) for a matchin
 > response:
 >   status: 200
 >   body:
->     type: template
->     name: <template-name>
+>     template: <template-name>
 >     contentType: <(optional) http-content-type>
 > ```
 
@@ -106,8 +103,7 @@ This body adds a `Content-Type` header of `application/json` to the response.
 > response:
 >   status: 200
 >   body:
->     type: json
->     data: <data-to-encode>
+>     json: <data-to-encode>
 >     templateData: ~
 > ```
 
@@ -143,8 +139,7 @@ This body adds a `Content-Type` header of `application/yaml` to the response.
 > response:
 >   status: 200
 >   body:
->     type: yaml
->     data: <data-to-encode>
+>     yaml: <data-to-encode>
 >     templateData: ~
 > ```
 
@@ -180,7 +175,6 @@ This body adds a `Content-Type` header of `text/plain` to the response.
 > response:
 >   status: 200
 >   body:
->     type: text
 >     text: <text-to-return>
 >     templateData: ~
 > ```
@@ -215,7 +209,6 @@ _Note: This content is not passed to the mustache engine._
 > response:
 >   status: 200
 >   body:
->     type: file
 >     file: <file-path>
 >     contentType: <content-type-of-file>
 > ```

@@ -37,7 +37,7 @@ A "raw" response is a fixed response where you specify all the values that can b
 >   status: <status-code>
 >   headers: ~
 >   body:
->     type: <body-type>
+>     <body-type>: <ddata>
 >     # More values depending on the type.
 > ```
 > 
@@ -62,8 +62,7 @@ A "raw" response is a fixed response where you specify all the values that can b
 >   response:
 >     status: 200
 >     body:
->       type: json
->       data:
+>       json:
 >         featureFlag: true
 > ```
 

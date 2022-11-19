@@ -63,8 +63,7 @@ The second way to configure Voodoo is to use YAML and Javascript. YAML to provid
     response:
       status: 200
       body:
-        type: json
-        data:
+        json:
           featureFlag: true
 - http
     api post /login
