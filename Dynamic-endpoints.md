@@ -88,6 +88,15 @@ After the standard properties, Voodoo then add a range of convenience properties
 | `formParameters` | `[String:String]` | `Object` | If the `Content-Type` header specifies that the body contains form data, this will attempt to deserialise it into a dictionary/map and return it. |
 | `graphQLRequest` | `GraphQLRequest?` | `Object` | If the incoming request matches the [specification for a GraphQL request](https://graphql.org/learn/serving-over-http/#post-request) then this will deserialise that request and return it. |
 
+## Voodoo iOS functions
+
+In addition to the above properties, iOS closures can also access some extra functions.
+
+| Function | Description |
+|---|---|
+| `contentType(is contentType: String) -> Bool` | Returns true if the request has the specified `content-type` header. |
+| `decodeBodyJSON<T>(as type: T.Type) -> T? where T: Decodable` | If the `content-type` header is `application/json` and the body can be decoded as the requested type, then it is returned. |
+
 # The Cache argument
 
 The second argument passed to the closure/function is a reference to the pan-request cache. 
