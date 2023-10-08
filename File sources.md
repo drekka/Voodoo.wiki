@@ -4,6 +4,6 @@ This is most useful for things like image files where the path of the incoming r
 
 For example, `http://127.0.0.1/8080/images/company/logo.jpg` can be mapped to a file in `Tests/files/images/company/logo.jpg`. 
 
-To achieve this mapping add the `VoodooServer` initialiser argument `filePaths: [URL(string: "Tests/files"])`, or the `magic` command line argument `--file-dir Tests/files`. 
+To achieve this mapping add the `VoodooServer` initialiser argument `filePaths: [URL(string: "Tests/files"])`, or the `voodoo` command line argument `--file-dir Tests/files`. 
 
-To add multiple directories with `magic` just repeat the argument as many times as you need.
+To add multiple directories with `voodoo` just repeat the argument as many times as you need.

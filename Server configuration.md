@@ -23,19 +23,19 @@ public init(portRange: ClosedRange<Int> = 8080 ... 8090,
 }
 ```
 
-# magic configuration
+# voodoo configuration
 
-For the command line configuration is done through arguments to `magic` and through YAML files. The arguments to `magic` look like this:
+For the command line configuration is done through arguments to `voodoo` and through YAML files. The arguments to `voodoo` look like this:
 
 ```bash
-$ .build/release/magic run --help
+$ .build/release/voodoo run --help
 
 OVERVIEW: Configures and starts the server
 
 This scans the port range (Default: 8080-8090) for the first free port. It then starts the server on that port. This allows for
 parallel testing. The port range change be changed using the --port-range argument.
 
-USAGE: magic run [--verbose] [--hummingbird-verbose] [--use-any-addr] [--port-range <port-range>] [--template-dir <template-dir>] --config <config> [--file-dir <file-dir> ...]
+USAGE: voodoo run [--verbose] [--hummingbird-verbose] [--use-any-addr] [--port-range <port-range>] [--template-dir <template-dir>] --config <config> [--file-dir <file-dir> ...]
 
 OPTIONS:
   --verbose
@@ -65,13 +65,13 @@ OPTIONS:
 
 # Configuration options
 
-| `VoodooServer` initialiser argument | Magic argument | Default | Description |
+| `VoodooServer` initialiser argument | Voodoo argument | Default | Description |
 |---|---|---|---|
-| N/A | `-c`<br />`--config` | | `magic` only, required.<br />The path to the directory or initial YAML file that defines the server configuration. If a directory path is passed then the directory (and sub-directories) will be scanned. All YAML files found will be read for endpoints to configure. If a single YAML file is passed then it is assumed that the file, and any files it links to, contain the entire configuration. <br />`magic` will not start without this argument being passed. |
+| N/A | `-c`<br />`--config` | | `voodoo` only, required.<br />The path to the directory or initial YAML file that defines the server configuration. If a directory path is passed then the directory (and sub-directories) will be scanned. All YAML files found will be read for endpoints to configure. If a single YAML file is passed then it is assumed that the file, and any files it links to, contain the entire configuration. <br />`voodoo` will not start without this argument being passed. |
 | `portRange` | `-p`<br />`--port-range` | 8080...8090 | Defines the port range that Voodoo will search to find a free port to start on. If no free port is found then an error will be thrown. |
 | `graphQLPath` | N/A | `/graphql` | The path that GraphQL requests are expected to arrive on. |
 | `useAnyAddr` | `--use-any-addr` | `false` | If set to true changes the servers IP address from the home address (`127.0.0.1`) to the "all" address (`0.0.0.0`). This is mostly for when running the server inside a container such as a docker container where the internal IP is not available to outside clients. |
-| `templatePath` | `-t`<br />`--template-path` | | The path to a folder that contains mustache templates to use for generating responses. The templates are expected to have the extension specified by the template extension argument.<br /> The paths of the files in the folder will be used as the template keys. <br />If a `nil` is passed to the Swift argument or the `magic` argument is not passed then no path will be set and no templates will be available. |
+| `templatePath` | `-t`<br />`--template-path` | | The path to a folder that contains mustache templates to use for generating responses. The templates are expected to have the extension specified by the template extension argument.<br /> The paths of the files in the folder will be used as the template keys. <br />If a `nil` is passed to the Swift argument or the `voodoo` argument is not passed then no path will be set and no templates will be available. |
 | `filePaths` | `-f` ...<br />`--file-path` ... | | In Swift you pass an array. On the command line you can pass multiple of these arguments.<br />Specifies one or more directory paths where files can be served from. If a request comes into the server which is not handled by a registered endpoint, then the path component of the request is checked against these directories. If it matches a file, then that file is returned as the response to the incoming request.<br />This is typically used to serve things like web content.
 | `verbose` | `--verbose` | `false` | If `true` puts Voodoo into verbose mode which means it logs the endpoints it finds, incoming requests and other related data. | 
 | `hummingbirdVerbose` | `--hummingbird-verbose` | `false` | If enabled, tells the internal hummingbird server to verbose log information. |

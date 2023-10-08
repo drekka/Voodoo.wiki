@@ -5,13 +5,13 @@ Each YAML configuration file can contain either a single endpoint, or a list of 
 <response>
 ```
 
-The selector defines how this endpoint is matched to an incoming request. The response is how to respond to that request.
+The selector defines how an endpoint is matched to an incoming request. The response is what to do when a request comes in.
 
-Voodoo currently supports two types of selectors. Selectors that identify HTTP RESTful requests, and selectors that identify GraphQL requests.
+Voodoo currently supports two types of selectors. HTTP RESTful style requests and GraphQL.
 
 # HTTP selectors
 
-HTTP RESTful selectors match on two key aspects of an incoming request. The HTTP method and the URL path. They are defined by the use of a top level `http` key with a nested `api` key that defines the HTTP method and path to match on.
+HTTP RESTful selectors match on two aspects of an incoming request. The HTTP **method** and the **URL** path. These selectors are defined with a top level `http` key and a nested `api` key that defines the method and path to match.
 
 ```yaml
 http:
@@ -20,7 +20,7 @@ http:
 
 # GraphQL selectors
 
-GraphQL selectors don't need a path key because all GraphQL request are sent to the same path. So GraphQL requests are identified by the top level `graphQL` key and the nested `method` key. As GraphQL only accepts requests using the `GET` or `POST` methods, those the only values that can be specified for `method`. 
+GraphQL selectors don't need a path key because GraphQL requests come into just one path. So GraphQL requests are identified by the top level `graphQL` key and a nested `method` key. As GraphQL only accepts requests using the `GET` or `POST` methods, those the only values that can be specified for `method`. 
 
 After the `method` key, the next part of the selector is either a `operations` or `query` key. `operations` for matching based on one or more operation names in the incoming query, and `query` if you want to match based on the query itself.
 

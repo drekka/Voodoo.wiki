@@ -1,4 +1,4 @@
-When running Voodoo from the command line via `magic`, the configuration is loaded from either a directory or an initial YAML file.
+When running Voodoo from the command line via `voodoo`, the configuration is loaded from either a directory or an initial YAML file.
 
 if a directory is specified then it and all of it's subdirectories are scanned looking for YAML files. When found, each YAML file is loaded with the assumption that it contains one or more endpoint configurations. 
 
@@ -31,10 +31,10 @@ And assuming `scenarioCheckoutFailure.yml` is
 
 We can create a series of tests
  
-| `magic` start | test |
+| `voodoo` start | test |
 |---|---|
-| `magic -c files/happy` | The happy path tests where finding books, adding them to a cart and checking out works. |
-| `magic -c files/scenarioCheckoutFailure.yml` | Failure test where everything works until checkout. |
-| `magic -c files/sad/configOutOfDate.yml` | Failure test where the config fails to load. |
+| `voodoo -c files/happy` | The happy path tests where finding books, adding them to a cart and checking out works. |
+| `voodoo -c files/scenarioCheckoutFailure.yml` | Failure test where everything works until checkout. |
+| `voodoo -c files/sad/configOutOfDate.yml` | Failure test where the config fails to load. |
 
 

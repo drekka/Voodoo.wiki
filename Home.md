@@ -1,61 +1,77 @@
 ![Voodoo](assets/title.png)
 
 
-This wiki contains all the details of setting up and using the Voodoo server.
+This wiki contains all the details of setting up and using Voodoo.
 
 # What is Voodoo
 
-Voodoo is a mock server designed for testing and developing applications. Essentially it's job is to simulates the responses a real server would make. This makes it particularly good for regression style testing. 
+Voodoo is designed to act as a mock server for testing and developing applications. Essentially it's designed to simulate the API provided by a real server without all the overhead of complicated processing, databases and none API tasks. 
 
-It's not designed for complicated processing, databases or other intensive tasks. 
-
-To achieve this you configure it with a set of "Endpoints". An endpoint essentially being a 'signature' and a response. When Voodoo receives a request from an app that matches the signature, it then returns the pre-defined response. 
-
-This makes Voodoo very fast. both to start and to response.
+This makes Voodoo very fast when starting and responding to requests. Important aspects when being used in testing situations.
 
 # Operating modes
 
-Essentially Voodoo has two operating modes. Either as an embedded server within an Xcode XCTest, or as a command line server for use in other environments or whilst running and debugging apps. 
+Essentially there are a number of purposes Voodoo can be put to: 
 
-There are other jobs it can perform as well, being embedded within an app to act as an internal server for such purposes as a "demo" mode for example. 
+* As an embedded server within XCTests.
+* As a standalone command line server. 
+* As an embedded server within an app. For example, to build in a "demo" mode. 
 
 In other words Voodoo is quite flexible as to how you can use it.
 
 # Configuration
 
-Voodoo was built with two main scenarios in mind. iOS XCode and Android testing. Both of these have quite different requirements. iOS via an API and Android via a command line. So to support both, Voodoo has are two ways to configure it. 
+Voodoo was designed for two main scenarios, XCTest and Android testing. XCTests can use Voodoo via an API, where as Android can make use of a standalone server. the standalone server mode can also be a choice when you want to share the setup between Android and iOS. 
 
 ## Swift API
 
-The first is via the Swift API for Xcode testing. First:
+A typical scenario in Xcode is to use the Voodoo API when developing UI Tests. The first thing to do in your test is to import Voodoo:
 
 ```swift
 import Voodoo
 ```
 
-Then start and configure the server via an enum driven API. For example:
+Then start and configure the server with the endpoints you need:
 
 ```swift
-func someTest() {
-    let server = VoodooServer {
-        Endpoint(.GET, "/config", response: .json(["featureFlag": true]))
-        Endpoint(.POST, "/login", response: .ok())
-        // .. etc.
+class MyTests: XCTestCase {
+
+    private var server: VoodooServer!
+    private var app: XCUIApplication!
+    
+    func setUp() {
+
+        server = VoodooServer(templatePath: resourcesURL.appendingPathComponent("templates/scenario1")) {
+            // Common endpoints.
+            Endpoint(.GET, "/config", response: .json(["featureFlag": true]))
+            Endpoint(.POST, "/login", response: .ok())
+        }
+    
+        app = XCUIApplication()
+
+        // Make sure we pass the server URL to the app. This is assuming you have coded
+        // your app to look for a server being passed via a launch argument.
+        app.launchArguments = ["--server", server.url.absoluteString]
+        
+        app.launch()
     }
+
+    func testSomething() {
+        // Test specific response
+        Endpoint(.GET, "/items", response: .template("itemsList"))
     
-    app = XCUIApplication()
-    app.launchArguments = ["--server", server.url.absoluteString]
-    app.launch()
-    
-    // ... now test
+        // ... now test
+    }    
 }
 ```
 
+As you can see, endpoint configurations can be set when starting the server as well as later depending on your needs.
+
 ## YAML & Javascript
 
-The second way to configure Voodoo is to use YAML and Javascript. YAML to provide the configuration, Javascript for dynamic responses. This technique is quite flexible in how it can be setup and can be loaded from a directory of YAML documents, an initial YAML document that includes other YAML documents or any combination there of. For example:
+Standalone mode is useful for testing Android apps and makes use of YAML and Javascript to define the configuration. YAML for the configuration, Javascript for dynamic responses. The setup is quite flexible. It can be loaded from a directory of YAML documents, an single YAML document that includes other YAML documents or any combination there of. 
 
-`scenario1.yml` is an example of a single file with multiple endpoints. There are other ways to set this up :-)
+For example here is a single file with multiple endpoints.
 
 ```yaml
 - http
@@ -71,8 +87,8 @@ The second way to configure Voodoo is to use YAML and Javascript. YAML to provid
       status: 200              
 ```
 
-Now that we have a configuration we can launch the server using Voodoo's command line launcher - `magic`:
+Which we can use when launching Voodoo from a shell:
 
 ```bash
-$ magic --config scenario1.yml
+$ voodoo --config scenario1.yml
 ```

@@ -22,4 +22,4 @@ $ swift build --configuration release
 
 This will download all of Voodoo's dependencies and then built Voodoo itself. The `--configuration` argument is not required, it's just telling Swift to do a release build of Voodoo rather than a developer's debug build.
 
-When it's finished (it will take a few minutes) the `magic` command line program will be created in the `.build/release` directory. As it's fully self contained you can move it to wherever you like. `/usr/bin` for example.
+When it's finished (it will take a few minutes) the `voodoo` command line program will be created in the `.build/release` directory. As it's fully self contained you can move it to wherever you like. `/usr/bin` for example.
